@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Question from the Heart 💙</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --sky: #87CEEB;
+      --sky-deep: #4A90C4;
+      --sky-dark: #1a4a72;
+      --blush: #FFB6C1;
+      --blush-deep: #FF8FAB;
+      --lavender: #C9B8E8;
+      --lavender-deep: #9B7DC5;
+      --gold: #FFD700;
+      --gold-deep: #C8A600;
+      --white: #FEFEFE;
+      --soft-white: rgba(255, 255, 255, 0.92);
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      overflow: hidden;
+    }
+
+    .page.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .bg-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #87CEEB 0%, #B0D4F1 20%, #C9B8E8 45%, #FFB6C1 70%, #FFD4DC 85%, #87CEEB 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    .bg-gradient-no {
+      background: linear-gradient(135deg, #1a4a72 0%, #2a5f8a 25%, #3d2b6b 55%, #8B1A2A 80%, #1a3a5c 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+    }
+
+    .bg-gradient-yes {
+      background: linear-gradient(135deg, #A8D8EA 0%, #87CEEB 20%, #E8C4D4 45%, #FFB6C1 65%, #C9B8E8 85%, #87CEEB 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+    }
+
+    @keyframes gradientShift {
+
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    /* =========== FLOATING PARTICLES =========== */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.7;
+      }
+
+      90% {
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: translateY(-20px) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: sparkleAnim ease-in-out infinite;
+    }
+
+    @keyframes sparkleAnim {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: scale(0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+
+    .landing-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 750px;
+    }
+
+    .small-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 1.5rem;
+      animation: fadeSlideIn 1s ease 0.3s both;
+    }
+
+    .main-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      font-style: italic;
+      color: white;
+      line-height: 1.25;
+      text-shadow: 0 2px 30px rgba(100, 60, 200, 0.35), 0 0 60px rgba(255, 182, 193, 0.3);
+      margin-bottom: 0.8rem;
+      opacity: 0;
+      animation: typeReveal 1.2s ease 0.8s both;
+    }
+
+    .name-highlight {
+      color: var(--gold);
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 2px 30px rgba(100, 60, 200, 0.35);
+      display: inline;
+    }
+
+    .sub-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 3rem;
+      animation: fadeSlideIn 1s ease 1.6s both;
+    }
+
+    @keyframes typeReveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .button-row {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeSlideIn 1s ease 2.2s both;
+    }
+
+    /* YES Button */
+    .btn-yes {
+      position: relative;
+      padding: 1rem 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #4A90C4, #7B5EA7);
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(74, 144, 196, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-yes::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, var(--gold), var(--blush), var(--lavender), var(--sky));
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s;
+      filter: blur(8px);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 40px rgba(74, 144, 196, 0.6), 0 0 0 3px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-yes:hover::before {
+      opacity: 0.8;
+    }
+
+    .btn-yes:active {
+      transform: scale(1.02);
+    }
+
+    .btn-yes .btn-icon {
+      margin-right: 0.4em;
+      font-size: 1em;
+    }
+
+    /* Pulsing ring around YES */
+    .btn-yes-wrap {
+      position: relative;
+    }
+
+    .btn-yes-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 70px;
+      border: 2px solid rgba(255, 215, 0, 0.5);
+      animation: pulseRing 2.5s ease infinite;
+    }
+
+    @keyframes pulseRing {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      50% {
+        transform: scale(1.06);
+        opacity: 0.2;
+      }
+    }
+
+    /* NO Button */
+    .btn-no {
+      padding: 0.7rem 1.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.55);
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 40px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, transform 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-no:hover {
+      color: rgba(255, 255, 255, 0.8);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: scale(0.97);
+    }
+
+    /* =========== NO PAGE =========== */
+    .landing-gif-area {
+      width: 100%;
+      max-width: 250px;
+      margin: 0 auto 1.5rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      animation: fadeSlideIn 1s ease 0.1s both;
+    }
+
+    .no-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 650px;
+    }
+
+    .no-emoji {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      animation: bounceSpin 1s ease infinite alternate;
+    }
+
+    @keyframes bounceSpin {
+      from {
+        transform: rotate(-5deg) scale(0.95);
+      }
+
+      to {
+        transform: rotate(8deg) scale(1.05);
+      }
+    }
+
+    .no-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 2px 20px rgba(255, 80, 80, 0.4);
+      margin-bottom: 0.6rem;
+      animation: shakeNo 0.5s ease 0.5s both;
+    }
+
+    @keyframes shakeNo {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-10px);
+      }
+
+      40% {
+        transform: translateX(10px);
+      }
+
+      60% {
+        transform: translateX(-8px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    .no-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: rgba(255, 220, 220, 0.85);
+      margin-bottom: 1.5rem;
+    }
+
+    .no-gif-area {
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto 2rem;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wobble 1.5s ease infinite;
+    }
+
+    @keyframes wobble {
+
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    .no-gif-placeholder {
+      font-size: 5rem;
+      animation: bounceFist 0.8s ease infinite alternate;
+    }
+
+    @keyframes bounceFist {
+      from {
+        transform: translateY(0) scale(1);
+      }
+
+      to {
+        transform: translateY(-10px) scale(1.1);
+      }
+    }
+
+    .no-note {
+      font-size: 0.75rem;
+      color: rgba(255, 200, 200, 0.6);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* =========== YES PAGE =========== */
+    .yes-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 760px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+
+    .yes-header-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: heartBeat 1.2s ease infinite;
+    }
+
+    @keyframes heartBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      14% {
+        transform: scale(1.15);
+      }
+
+      28% {
+        transform: scale(1);
+      }
+
+      42% {
+        transform: scale(1.1);
+      }
+
+      70% {
+        transform: scale(1);
+      }
+    }
+
+    .yes-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      font-style: italic;
+      color: white;
+      text-shadow: 0 2px 30px rgba(120, 80, 200, 0.4), 0 0 60px rgba(255, 150, 180, 0.3);
+      margin-bottom: 0.4rem;
+      animation: glowPulse 3s ease infinite;
+    }
+
+    @keyframes glowPulse {
+
+      0%,
+      100% {
+        text-shadow: 0 2px 30px rgba(120, 80, 200, 0.4), 0 0 40px rgba(255, 150, 180, 0.3);
+      }
+
+      50% {
+        text-shadow: 0 2px 30px rgba(120, 80, 200, 0.7), 0 0 80px rgba(255, 150, 180, 0.6);
+      }
+    }
+
+    .yes-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 2rem;
+    }
+
+    .yes-card {
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      padding: 2.5rem 2.8rem;
+      box-shadow: 0 20px 60px rgba(74, 144, 196, 0.2), inset 0 0 40px rgba(255, 255, 255, 0.05);
+      text-align: left;
+    }
+
+    .love-para {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      line-height: 1.95;
+      color: rgba(255, 255, 255, 0.95);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .love-para.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .love-para em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .love-para strong {
+      font-weight: 700;
+      color: rgba(255, 230, 240, 1);
+    }
+
+    .forever-line {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: none;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    .forever-line.revealed {
+      opacity: 1;
+      animation: shimmer 3s ease infinite;
+    }
+
+    @keyframes shimmer {
+
+      0%,
+      100% {
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+      }
+
+      50% {
+        text-shadow: 0 0 40px rgba(255, 215, 0, 0.9), 0 0 60px rgba(255, 182, 193, 0.4);
+      }
+    }
+
+    /* =========== SHARED BUTTON STYLE =========== */
+    .btn-primary-shared {
+      position: relative;
+      padding: 1rem 3rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(135deg, #4A90C4, #7B5EA7);
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(74, 144, 196, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      letter-spacing: 0.03em;
+      display: inline-block;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary-shared:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 40px rgba(74, 144, 196, 0.7);
+    }
+
+    .btn-primary-shared:active {
+      transform: scale(1.02);
+    }
+
+    /* =========== RING DECORATION =========== */
+    .ring-deco {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: expandRing linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes expandRing {
+      0% {
+        transform: scale(0.6);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* =========== SCROLL NOTICE (yes page) =========== */
+    .scroll-hint {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 1rem;
+      font-style: italic;
+      animation: fadeSlideIn 1s ease 3s both;
+    }
+
+    /* Scrollbar yes page */
+    .yes-content::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .yes-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .yes-content::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 2px;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 600px) {
+      .yes-card {
+        padding: 1.5rem;
+      }
+
+      .landing-content,
+      .no-content,
+      .yes-content {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ -->
+  <!--                      LANDING PAGE                          -->
+  <!-- ============================================================ -->
+  <div class="page active" id="page-landing">
+    <div class="bg-gradient"></div>
+    <div class="particles" id="particles-landing"></div>
+
+    <!-- Decorative rings -->
+    <div class="ring-deco"
+      style="width:75vmin;height:75vmin;top:50%;left:50%;transform:translate(-50%,-50%);animation-duration:6s;"></div>
+    <div class="ring-deco"
+      style="width:100vmin;height:100vmin;top:50%;left:50%;transform:translate(-50%,-50%);animation-duration:8s;animation-delay:2s;">
+    </div>
+
+    <div class="landing-content">
+      <div class="landing-gif-area">
+        <div class="tenor-gif-embed" data-postid="27544596" data-share-method="host" data-aspect-ratio="1.33333"
+          data-width="100%"><a href="https://tenor.com/view/one-piece-sanji-amit-gajare-gif-27544596">One Piece Sanji
+            GIF</a>from <a href="https://tenor.com/search/one+piece-gifs">One Piece GIFs</a></div>
+        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+      </div>
+      <div class="small-label">✦ a heartfelt question ✦</div>
+
+      <h1 class="main-heading">
+        <span class="name-highlight">Ms. Preethika,</span><br>
+        would you like to spend<br>the rest of your life with me?
+      </h1>
+
+      <p class="sub-text">"For the one, who made me feel loved, cared, understood and valued"</p>
+
+      <div class="button-row">
+        <div class="btn-yes-wrap">
+          <button class="btn-yes" onclick="goToPage('page-yes')">
+            <span class="btn-icon">💙</span> Yes, always
+          </button>
+        </div>
+        <button class="btn-no" onclick="goToPage('page-no')">💔 No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--                        NO PAGE                             -->
+  <!-- ============================================================ -->
+  <div class="page" id="page-no">
+    <div class="bg-gradient bg-gradient-no"></div>
+    <div class="particles" id="particles-no"></div>
+
+    <div class="no-content">
+      <span class="no-emoji">😅</span>
+      <h2 class="no-heading">I refuse your refusal.</h2>
+      <p class="no-sub">As a Luffy fan, giving up is simply not in my vocabulary. 🌊⚓</p>
+
+      <div class="no-gif-area">
+        <div class="tenor-gif-embed" data-postid="19479124" data-share-method="host" data-aspect-ratio="1.33333" data-width="100%"><a href="https://tenor.com/view/i-refuse-your-refusal-gif-19479124">I Refuse Your Refusal GIF</a>from <a href="https://tenor.com/search/i+refuse+your+refusal-gifs">I Refuse Your Refusal GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+      </div>
+
+      <p class="no-note">( The "No" button has been disabled 😅. You're welcome. )</p>
+
+      <div>
+        <button class="btn-primary-shared" onclick="goToPage('page-yes')" style="animation: shakeNo 0.4s ease 0.5s;">
+          💙 Okay fine, Yes 😄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!--                        YES PAGE                            -->
+  <!-- ============================================================ -->
+  <div class="page" id="page-yes">
+    <div class="bg-gradient bg-gradient-yes"></div>
+    <div class="particles" id="particles-yes"></div>
+
+    <div class="ring-deco"
+      style="width:65vmin;height:65vmin;top:50%;left:50%;transform:translate(-50%,-50%);animation-duration:7s;"></div>
+
+    <div class="yes-content" id="yes-scroll">
+      <span class="yes-header-icon">💙</span>
+      <h1 class="yes-title">She said Yes ✨</h1>
+      <p class="yes-subtitle">— and so the story begins —</p>
+
+      <div class="yes-card">
+        <p class="love-para" id="p1">
+          <em>Preethika,</em> Ipovum solluren neenga vera level nan ungaluku vidhathulayum correct ana person illa.
+          but, ethana time nan thoongama yosichalum en mind sollura oru vishayam idhu tha  <strong>Andha ponnu gem da vida poriya?</strong>
+          but nan yosicha orey flaw nan ungala hurt paniruveno nu tha, ipo en mind solluradhu andha ponnukaga nee maaralam. she will make yor life better.
+        </p>
+        <p class="love-para" id="p2">
+          Indha one month nama trial phase ah eduthukalam, yartayum solla venam (including Badri anna) but iniku nan accept paniten nu nama mattum official ah confirm panikalam,
+          but idhuku munna konjam problems iruku nama sort out panna ellame okay na proceed panalam, illa pesi sort out panikalam.
+          <em>ella problem uhm keela list paniruken:</em>
+        </p>
+        <p class="love-para" id="p3">
+          1. Age difference, may be marriage ah rush panna chance iruku like 22 or 23 age unagluku irukum podhu.
+        </p>
+        <p class="love-para" id="p4">
+          2. Hurt panna chance iruku. Nan enala mudinja alavuku ena change panikuren, oru vela hurt achu na open ah sollirunga
+        </p>
+        <p class="love-para" id="p5">
+          3. Long distance. Unga house strict ah adhu pathi enaku teriyadhu so neengale message pannunga, and meet pananum or call pananum nalum ungaluku kastam so adhu neengale mudivu panikonga.
+        </p>
+        <p class="love-para" id="p6">
+          4. (just in case) Nan oru vela seri ana person illa nu thonuchuna adjust pani ungala hurt panika vendam. Enaku adhu vida periya life time regret irukadhu so neenga decide panikong edhu ungaluku naladhu nu.
+        </p>
+        <p class="forever-line" id="forever">
+          Idhelam nama indha one month la sort panikalam pesi, ellame okay na 25/05/2026 sollunga unga decision ah.
+        </p>
+  </div>
+
+  <script>
+    /* ---- PAGE NAVIGATION ---- */
+    function goToPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (id === 'page-yes') startYesReveal();
+      if (id === 'page-no') spawnParticles('particles-no', 15);
+    }
+
+    /* ---- PARTICLES ENGINE ---- */
+    const HEARTS = ['💙', '💜', '🤍', '✨', '💫', '🌸', '💕', '⭐'];
+
+    function spawnParticles(containerId, count) {
+      const container = document.getElementById(containerId);
+      if (!container || container.dataset.init) return;
+      container.dataset.init = 'true';
+
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement('span');
+        h.className = 'heart-particle';
+        h.textContent = HEARTS[Math.floor(Math.random() * HEARTS.length)];
+        h.style.left = Math.random() * 100 + '%';
+        h.style.fontSize = (14 + Math.random() * 22) + 'px';
+        h.style.animationDuration = (6 + Math.random() * 12) + 's';
+        h.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(h);
+      }
+
+      // sparkles
+      for (let i = 0; i < 18; i++) {
+        const s = document.createElement('div');
+        s.className = 'sparkle';
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.width = s.style.height = (4 + Math.random() * 8) + 'px';
+        s.style.animationDuration = (2 + Math.random() * 4) + 's';
+        s.style.animationDelay = (Math.random() * 5) + 's';
+        container.appendChild(s);
+      }
+    }
+
+    /* ---- YES PAGE REVEAL ---- */
+    function startYesReveal() {
+      spawnParticles('particles-yes', 30);
+      const ids = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'forever'];
+      ids.forEach((id, i) => {
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('revealed');
+        }, 500 + i * 700);
+      });
+      // scroll reset
+      setTimeout(() => {
+        const sc = document.getElementById('yes-scroll');
+        if (sc) sc.scrollTop = 0;
+      }, 100);
+    }
+
+    /* ---- INIT LANDING PARTICLES ---- */
+    spawnParticles('particles-landing', 22);
+  </script>
+</body>
+
+</html>
